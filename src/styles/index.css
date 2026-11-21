@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #101112;
+  --color-lime: #b8ff45;
+  --color-off-white: #f4f3ee;
+  --color-muted: #777c7c;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display-xl: clamp(3.75rem, 10vw, 8.5rem);
+  --text-display-lg: clamp(2.5rem, 7vw, 5.5rem);
+  --text-heading: clamp(1.75rem, 3vw, 2.5rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-label: 0.75rem;
+  --text-detail: 0.6875rem;
+
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-full: 9999px;
+
+  --shadow-hard-sm: 4px 4px 0 #101112;
+  --shadow-hard-lime: 6px 6px 0 #b8ff45;
+
+  --transition-fast: 120ms ease-out;
+  --transition-base: 180ms ease-out;
+}
+
+:root {
+  --color-background: #101112;
+  --color-surface: #17191a;
+  --color-text: #f4f3ee;
+  --color-text-muted: #777c7c;
+  --color-accent: #b8ff45;
+  --color-border: #353838;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --container-content: 74rem;
+  --container-wide: 90rem;
+  --border-width: 1px;
+
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-background);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button {
+  border: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: var(--color-ink);
+  background: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.nav-link {
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.5rem;
+  left: 0;
+  height: 1px;
+  background: var(--color-accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-base);
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.hero-composition {
+  position: relative;
+  min-height: clamp(22rem, 50vw, 36rem);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px),
+    var(--color-accent);
+  background-size: 2.5rem 2.5rem;
+  box-shadow: 10px 10px 0 #353838;
+}
+
+.hero-grid {
+  position: absolute;
+  z-index: 0;
+  inset: 8% 8% 16%;
+  overflow: hidden;
+  border: 1px solid var(--color-ink);
+  background: var(--color-off-white);
+  transform: rotate(-3deg);
+  transition: transform 500ms cubic-bezier(.2,.8,.2,1);
+}
+
+.hero-composition:hover .hero-grid {
+  transform: rotate(0deg) scale(0.98);
+}
+
+.hero-grid-code {
+  position: absolute;
+  top: 8%;
+  left: 7%;
+  color: var(--color-ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 6vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.08em;
+}
+
+.hero-grid-index {
+  position: absolute;
+  right: 6%;
+  bottom: 5%;
+  color: var(--color-ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 700;
+  line-height: 0.72;
+  letter-spacing: -0.08em;
+  text-align: right;
+  opacity: 0.12;
+}
+
+.hero-orbit {
+  position: absolute;
+  z-index: 1;
+  right: -10%;
+  top: 8%;
+  width: 42%;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-ink);
+  border-radius: 9999px;
+  animation: orbit-spin 16s linear infinite;
+}
+
+.hero-portrait {
+  position: absolute;
+  z-index: 2;
+  right: -2%;
+  bottom: -1%;
+  width: 72%;
+  height: 98%;
+  object-fit: contain;
+  object-position: bottom right;
+  filter: drop-shadow(0 0 0.8rem rgba(184, 255, 69, 0.28));
+  pointer-events: none;
+}
+
+.hero-composition-label {
+  z-index: 3;
+}
+
+.hero-orbit span {
+  position: absolute;
+  top: 50%;
+  left: -0.45rem;
+  width: 0.9rem;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  transform: translateY(-50%);
+}
+
+.reveal-up {
+  animation: reveal-up 700ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.reveal-delay {
+  animation-delay: 120ms;
+}
+
+.project-card {
+  min-width: 0;
+  animation: reveal-up 700ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+@media (max-width: 639px) {
+  .hero-portrait {
+    right: -5%;
+    width: 82%;
+    height: 92%;
+  }
+}
+
+.project-visual {
+  background-image:
+    linear-gradient(135deg, rgba(184, 255, 69, 0.06) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(244, 243, 238, 0.025) 25%, transparent 25%);
+  background-size: 20px 20px;
+}
+
+.project-card:hover .project-visual {
+  border-color: var(--color-accent);
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

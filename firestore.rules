@@ -1,0 +1,67 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /skills/{skillId} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == "t7pb7tZ2aBOkPCor9iNMwmoitJy1"
+        && request.resource.data.keys().hasOnly(["title", "percentage"])
+        && request.resource.data.keys().hasAll(["title", "percentage"])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.percentage is int
+        && request.resource.data.percentage >= 0
+        && request.resource.data.percentage <= 100;
+      allow delete: if request.auth != null
+        && request.auth.uid == "t7pb7tZ2aBOkPCor9iNMwmoitJy1";
+    }
+
+    match /projects/{projectId} {
+      allow read: if (request.auth != null
+        && request.auth.uid == "t7pb7tZ2aBOkPCor9iNMwmoitJy1")
+        || (resource.data.status == "published");
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == "t7pb7tZ2aBOkPCor9iNMwmoitJy1"
+        && request.resource.data.keys().hasOnly([
+          "title",
+          "description",
+          "caseStudy",
+          "image",
+          "liveUrl",
+          "GitHubUrl",
+          "technologies",
+          "status",
+          "createdAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "title",
+          "description",
+          "caseStudy",
+          "image",
+          "liveUrl",
+          "GitHubUrl",
+          "technologies",
+          "status"
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.description is string
+        && request.resource.data.caseStudy is string
+        && request.resource.data.image is string
+        && request.resource.data.liveUrl is string
+        && request.resource.data.GitHubUrl is string
+        && request.resource.data.technologies is list
+        && request.resource.data.status is string
+        && (!request.resource.data.keys().hasAny(["createdAt"])
+          || request.resource.data.createdAt is timestamp)
+        && (request.resource.data.status == "draft"
+          || request.resource.data.status == "published")
+        && request.resource.data.technologies.size() <= 100
+        && request.resource.data.technologies.all(technology, technology is string);
+
+      allow delete: if request.auth != null
+        && request.auth.uid == "t7pb7tZ2aBOkPCor9iNMwmoitJy1";
+    }
+  }
+}

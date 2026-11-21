@@ -1,0 +1,133 @@
+import { useState } from 'react'
+import { projectCardSizes, type ProjectCardSize } from './projectCardLayout'
+
+interface ProjectCardProps {
+  number: string
+  name: string
+  description: string
+  technologies: string[]
+  image: string
+  liveUrl: string
+  GitHubUrl: string
+  href: string
+  size: ProjectCardSize
+}
+
+function ProjectCard({
+  number,
+  name,
+  description,
+  technologies,
+  image,
+  liveUrl,
+  GitHubUrl,
+  href,
+  size,
+}: ProjectCardProps) {
+  const [imageFailed, setImageFailed] = useState(false)
+  const cardSize = projectCardSizes[size]
+
+  return (
+    <article
+      className={`project-card group min-w-0 self-start ${cardSize.card}`}
+    >
+      <a href={href} aria-label={`View ${name} project details`} className={`project-visual relative block overflow-hidden border border-[var(--color-border)] bg-[#191b1c] ${cardSize.visual}`}>
+        <span className="absolute left-4 top-4 z-10 border border-[var(--color-border)] bg-ink/80 px-2 py-1 text-detail font-bold uppercase tracking-[0.12em] text-muted">
+          Project / {number}
+        </span>
+        <div className="project-window absolute bottom-[12%] left-[10%] right-[10%] top-[18%] flex flex-col overflow-hidden border border-off-white/25 bg-ink transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-1">
+          <div className="flex h-8 shrink-0 items-center gap-1.5 border-b border-off-white/15 px-3">
+            <span className="size-1.5 bg-lime" />
+            <span className="size-1.5 border border-muted" />
+            <span className="size-1.5 border border-muted" />
+          </div>
+          {image && !imageFailed ? (
+            <div className="min-h-0 flex-1 overflow-hidden">
+              <img
+                src={image}
+                alt={`Preview of ${name}`}
+                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                onError={() => setImageFailed(true)}
+              />
+            </div>
+          ) : (
+            <div className="grid min-h-0 flex-1 grid-cols-[.38fr_1fr]">
+              <div className="border-r border-off-white/15 p-3">
+                <div className="mb-3 h-1 w-8 bg-lime" />
+                <div className="mb-2 h-px w-full bg-off-white/15" />
+                <div className="mb-2 h-px w-3/4 bg-off-white/15" />
+                <div className="h-px w-1/2 bg-off-white/15" />
+              </div>
+              <div className="relative p-4">
+                <div className="h-3 w-1/2 bg-off-white/90" />
+                <div className="mt-3 h-2 w-3/4 bg-off-white/20" />
+                <div className="mt-2 h-2 w-2/3 bg-off-white/20" />
+                <div className="absolute bottom-4 right-4 size-12 border border-lime transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
+              </div>
+            </div>
+          )}
+        </div>
+        <span className="absolute bottom-3 right-4 font-display text-6xl font-bold leading-none text-off-white/5">
+          {number}
+        </span>
+      </a>
+
+      <div className="min-w-0 border-x border-b border-[var(--color-border)] p-5 md:p-6">
+        <div className="flex items-start justify-between gap-5">
+          <div className="min-w-0">
+            <p className="mb-2 text-detail uppercase tracking-[0.12em] text-muted">
+              Case study / {number}
+            </p>
+            <h3 className="break-words font-display text-2xl font-semibold tracking-[-0.035em] [overflow-wrap:anywhere]">
+              <a href={href} className="transition-colors hover:text-lime">{name}</a>
+            </h3>
+          </div>
+          <span className="text-muted transition-transform duration-[var(--transition-base)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-lime" aria-hidden="true">
+            ↗
+          </span>
+        </div>
+        <p className="mt-4 line-clamp-3 max-w-xl break-words text-body text-off-white/65 [overflow-wrap:anywhere]">{description}</p>
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+          {technologies.map((technology) => (
+            <li
+              key={technology}
+              className="border border-[var(--color-border)] px-2 py-1 text-detail uppercase tracking-[0.1em] text-muted"
+            >
+              {technology}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex flex-wrap gap-5 border-t border-[var(--color-border)] pt-4">
+          <a
+            href={href}
+            className="text-detail font-bold uppercase tracking-[0.12em] text-lime underline decoration-1 underline-offset-4"
+          >
+            View project
+          </a>
+          {liveUrl ? (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-detail font-bold uppercase tracking-[0.12em] text-off-white underline decoration-lime decoration-1 underline-offset-4 transition-colors hover:text-lime"
+            >
+              Live Demo ↗
+            </a>
+          ) : null}
+          {GitHubUrl ? (
+            <a
+              href={GitHubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-detail font-bold uppercase tracking-[0.12em] text-off-white underline decoration-lime decoration-1 underline-offset-4 transition-colors hover:text-lime"
+            >
+              GitHub ↗
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+export default ProjectCard
