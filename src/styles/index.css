@@ -221,6 +221,18 @@ canvas {
   opacity: 0.12;
 }
 
+.hero-grid-mark {
+  position: absolute;
+  top: 33%;
+  left: 10%;
+  color: var(--color-ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(5rem, 14vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.1em;
+}
+
 .hero-orbit {
   position: absolute;
   z-index: 1;
@@ -238,8 +250,8 @@ canvas {
   z-index: 2;
   right: -2%;
   bottom: -1%;
-  width: 72%;
-  height: 98%;
+  width: 68%;
+  height: 94%;
   object-fit: contain;
   object-position: bottom right;
   filter: drop-shadow(0 0 0.8rem rgba(184, 255, 69, 0.28));
@@ -277,8 +289,8 @@ canvas {
 @media (max-width: 639px) {
   .hero-portrait {
     right: -5%;
-    width: 82%;
-    height: 92%;
+    width: 78%;
+    height: 88%;
   }
 }
 
