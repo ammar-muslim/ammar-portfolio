@@ -2,7 +2,7 @@
 
 @theme {
   --color-ink: #101112;
-  --color-lime: #b8ff45;
+  --color-lime: #C7F401;
   --color-off-white: #f4f3ee;
   --color-muted: #777c7c;
 
@@ -22,7 +22,7 @@
   --radius-full: 9999px;
 
   --shadow-hard-sm: 4px 4px 0 #101112;
-  --shadow-hard-lime: 6px 6px 0 #b8ff45;
+  --shadow-hard-lime: 6px 6px 0 #C7F401;
 
   --transition-fast: 120ms ease-out;
   --transition-base: 180ms ease-out;
@@ -33,7 +33,7 @@
   --color-surface: #17191a;
   --color-text: #f4f3ee;
   --color-text-muted: #777c7c;
-  --color-accent: #b8ff45;
+  --color-accent: #C7F401;
   --color-border: #353838;
 
   --space-1: 0.25rem;
@@ -254,7 +254,7 @@ canvas {
   height: 98%;
   object-fit: contain;
   object-position: bottom right;
-  filter: drop-shadow(0 0 0.8rem rgba(184, 255, 69, 0.28));
+  filter: drop-shadow(0 0 0.8rem rgba(199, 244, 1, 0.28));
   pointer-events: none;
 }
 
@@ -321,7 +321,7 @@ canvas {
 
 .project-visual {
   background-image:
-    linear-gradient(135deg, rgba(184, 255, 69, 0.06) 25%, transparent 25%),
+    linear-gradient(135deg, rgba(199, 244, 1, 0.06) 25%, transparent 25%),
     linear-gradient(315deg, rgba(244, 243, 238, 0.025) 25%, transparent 25%);
   background-size: 20px 20px;
 }
