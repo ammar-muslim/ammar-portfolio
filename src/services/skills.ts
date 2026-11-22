@@ -7,9 +7,16 @@ import {
   setDoc,
 } from 'firebase/firestore'
 import { db } from '../firebase/firebase'
-import type { Skill } from '../types/skill'
+import type { Skill, SkillLevel } from '../types/skill'
 
 const skillsCollection = collection(db, 'skills')
+export const skillLevels: readonly SkillLevel[] = ['Familiar', 'Proficient', 'Advanced']
+
+function normalizeSkillLevel(value: unknown): SkillLevel | undefined {
+  return typeof value === 'string' && skillLevels.includes(value as SkillLevel)
+    ? value as SkillLevel
+    : undefined
+}
 
 export async function getSkills(): Promise<Skill[]> {
   let snapshot
@@ -46,23 +53,38 @@ export async function getSkills(): Promise<Skill[]> {
       id: skillDoc.id,
       title: data.title,
       percentage: data.percentage,
+      level: normalizeSkillLevel(data.level),
     }
   })
 }
 
-export function validateSkill(title: string, percentage: number): string | null {
+export function validateSkill(
+  title: string,
+  percentage: number,
+  level: SkillLevel | '',
+): string | null {
   if (!title.trim()) return 'Skill title is required.'
   if (!Number.isInteger(percentage)) return 'Percentage must be a whole number.'
   if (percentage < 0 || percentage > 100) return 'Percentage must be between 0 and 100.'
+  if (!skillLevels.includes(level as SkillLevel)) return 'Select Familiar, Proficient, or Advanced.'
   return null
 }
 
-export async function createSkill(title: string, percentage: number): Promise<void> {
-  await addDoc(skillsCollection, { title: title.trim(), percentage })
+export async function createSkill(
+  title: string,
+  percentage: number,
+  level: SkillLevel,
+): Promise<void> {
+  await addDoc(skillsCollection, { title: title.trim(), percentage, level })
 }
 
-export async function updateSkill(id: string, title: string, percentage: number): Promise<void> {
-  await setDoc(doc(db, 'skills', id), { title: title.trim(), percentage })
+export async function updateSkill(
+  id: string,
+  title: string,
+  percentage: number,
+  level: SkillLevel,
+): Promise<void> {
+  await setDoc(doc(db, 'skills', id), { title: title.trim(), percentage, level })
 }
 
 export async function removeSkill(id: string): Promise<void> {

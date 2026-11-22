@@ -320,9 +320,18 @@ function Dashboard() {
                         <p className="mt-2 text-detail font-bold uppercase tracking-[0.10em] text-lime">
                           {project.status === 'published' ? 'Published' : 'Draft'}
                         </p>
-                        <p className="mt-3 text-detail uppercase tracking-[0.10em] text-lime">
-                          {project.technologies.join(' / ')}
-                        </p>
+                        {project.technologies.length > 0 ? (
+                          <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
+                            {project.technologies.map((technology) => (
+                              <li
+                                key={technology}
+                                className="border border-[var(--color-border)] bg-[#17191a] px-2.5 py-1.5 text-detail font-semibold uppercase tracking-[0.1em] text-off-white/75"
+                              >
+                                {technology}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
                       </div>
                       <div className="flex gap-2 md:flex-col">
                         <a

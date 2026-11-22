@@ -6,7 +6,8 @@ import {
   updateSkill,
   validateSkill,
 } from '../services/skills'
-import type { Skill } from '../types/skill'
+import { skillLevels } from '../services/skills'
+import type { Skill, SkillLevel } from '../types/skill'
 
 function SkillsManager() {
   const [skills, setSkills] = useState<Skill[]>([])
@@ -16,6 +17,7 @@ function SkillsManager() {
   const [editing, setEditing] = useState<Skill | null>(null)
   const [title, setTitle] = useState('')
   const [percentage, setPercentage] = useState('80')
+  const [level, setLevel] = useState<SkillLevel | ''>('Familiar')
   const [submitting, setSubmitting] = useState(false)
 
   const loadSkills = async () => {
@@ -43,6 +45,7 @@ function SkillsManager() {
     setEditing(null)
     setTitle('')
     setPercentage('80')
+    setLevel('Familiar')
   }
 
   const handleSubmit = async (event: FormEvent) => {
@@ -51,7 +54,7 @@ function SkillsManager() {
     setStatus('')
 
     const numericPercentage = Number(percentage)
-    const validationError = validateSkill(title, numericPercentage)
+    const validationError = validateSkill(title, numericPercentage, level)
     if (validationError) {
       setError(validationError)
       return
@@ -70,10 +73,10 @@ function SkillsManager() {
     setSubmitting(true)
     try {
       if (editing) {
-        await updateSkill(editing.id, title, numericPercentage)
+        await updateSkill(editing.id, title, numericPercentage, level as SkillLevel)
         setStatus('Skill updated.')
       } else {
-        await createSkill(title, numericPercentage)
+        await createSkill(title, numericPercentage, level as SkillLevel)
         setStatus('Skill added.')
       }
       resetForm()
@@ -89,6 +92,7 @@ function SkillsManager() {
     setEditing(skill)
     setTitle(skill.title)
     setPercentage(String(skill.percentage))
+    setLevel(skill.level ?? 'Familiar')
     setStatus('')
     setError('')
   }
@@ -116,7 +120,7 @@ function SkillsManager() {
       {status ? <p className="mt-4 border border-lime px-4 py-3 text-sm" role="status">{status}</p> : null}
       {error ? <p className="mt-4 border border-lime px-4 py-3 text-sm" role="alert">{error}</p> : null}
 
-      <form onSubmit={(event) => void handleSubmit(event)} className="mt-4 grid gap-4 border border-[var(--color-border)] p-5 md:grid-cols-[1fr_12rem_auto] md:items-end">
+      <form onSubmit={(event) => void handleSubmit(event)} className="mt-4 grid gap-4 border border-[var(--color-border)] p-5 md:grid-cols-[1fr_10rem_12rem_auto] md:items-end">
         <label className="grid gap-2 text-label font-bold uppercase tracking-[0.10em] text-muted">
           Skill title
           <input
@@ -128,7 +132,7 @@ function SkillsManager() {
           />
         </label>
         <label className="grid gap-2 text-label font-bold uppercase tracking-[0.10em] text-muted">
-          Level
+          Percentage
           <input
             type="number"
             min="0"
@@ -139,6 +143,19 @@ function SkillsManager() {
             required
             className="border border-[var(--color-border)] bg-ink px-4 py-3 text-body text-off-white outline-none focus:border-lime"
           />
+        </label>
+        <label className="grid gap-2 text-label font-bold uppercase tracking-[0.10em] text-muted">
+          Level
+          <select
+            value={level}
+            onChange={(event) => setLevel(event.target.value as SkillLevel | '')}
+            required
+            className="border border-[var(--color-border)] bg-ink px-4 py-3 text-body text-off-white outline-none focus:border-lime"
+          >
+            {skillLevels.map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
+          </select>
         </label>
         <div className="flex gap-2">
           <button
@@ -167,7 +184,7 @@ function SkillsManager() {
               <div>
                 <h3 className="font-display text-lg font-semibold">{skill.title}</h3>
                 <p className="mt-1 text-detail uppercase tracking-[0.10em] text-muted">
-                  {skill.percentage} / 100
+                  {skill.level ?? 'Level not set'}
                 </p>
               </div>
               <div className="flex gap-2">

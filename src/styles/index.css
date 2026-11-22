@@ -250,8 +250,8 @@ canvas {
   z-index: 2;
   right: -2%;
   bottom: -1%;
-  width: 68%;
-  height: 94%;
+  width: 72%;
+  height: 98%;
   object-fit: contain;
   object-position: bottom right;
   filter: drop-shadow(0 0 0.8rem rgba(184, 255, 69, 0.28));
@@ -286,11 +286,36 @@ canvas {
   animation: reveal-up 700ms cubic-bezier(.2,.8,.2,1) both;
 }
 
+.skill-element {
+  grid-column: span var(--skill-span-mobile);
+  width: 100%;
+  height: var(--skill-height);
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .skill-element {
+    grid-column: span var(--skill-span-mobile);
+  }
+}
+
+@media (min-width: 1024px) {
+  .skill-element {
+    grid-column: span var(--skill-span-desktop);
+  }
+}
+@media (min-width: 640px) {
+  .hero-portrait {
+    width: 78%;
+    height: 104%;
+  }
+}
+
 @media (max-width: 639px) {
   .hero-portrait {
     right: -5%;
-    width: 78%;
-    height: 88%;
+    width: 82%;
+    height: 92%;
   }
 }
 

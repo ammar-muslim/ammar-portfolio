@@ -26,27 +26,28 @@ function ProjectCard({
 }: ProjectCardProps) {
   const [imageFailed, setImageFailed] = useState(false)
   const cardSize = projectCardSizes[size]
+  const hasImage = Boolean(image && !imageFailed)
 
   return (
     <article
       className={`project-card group min-w-0 self-start ${cardSize.card}`}
     >
-      <a href={href} aria-label={`View ${name} project details`} className={`project-visual relative block overflow-hidden border border-[var(--color-border)] bg-[#191b1c] ${cardSize.visual}`}>
+      <a href={href} aria-label={`View ${name} project details`} className={`project-visual relative block overflow-hidden border border-[var(--color-border)] bg-[#191b1c] ${hasImage ? 'aspect-auto' : cardSize.visual}`}>
         <span className="absolute left-4 top-4 z-10 border border-[var(--color-border)] bg-ink/80 px-2 py-1 text-detail font-bold uppercase tracking-[0.12em] text-muted">
           Project / {number}
         </span>
-        <div className="project-window absolute bottom-[12%] left-[10%] right-[10%] top-[18%] flex flex-col overflow-hidden border border-off-white/25 bg-ink transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-1">
-          <div className="flex h-8 shrink-0 items-center gap-1.5 border-b border-off-white/15 px-3">
+        <div className={`project-window flex flex-col overflow-hidden ${hasImage ? 'relative bg-ink' : 'absolute bottom-[10%] left-[8%] right-[8%] top-[14%] border border-off-white/25 bg-ink transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-1'}`}>
+          <div className="flex h-6 shrink-0 items-center gap-1.5 border-b border-off-white/15 px-3">
             <span className="size-1.5 bg-lime" />
             <span className="size-1.5 border border-muted" />
             <span className="size-1.5 border border-muted" />
           </div>
-          {image && !imageFailed ? (
-            <div className="min-h-0 flex-1 overflow-hidden">
+          {hasImage ? (
+            <div className="w-full">
               <img
                 src={image}
                 alt={`Preview of ${name}`}
-                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                className="h-auto w-full"
                 onError={() => setImageFailed(true)}
               />
             </div>
@@ -91,7 +92,7 @@ function ProjectCard({
           {technologies.map((technology) => (
             <li
               key={technology}
-              className="border border-[var(--color-border)] px-2 py-1 text-detail uppercase tracking-[0.1em] text-muted"
+              className="border border-[var(--color-border)] bg-[#17191a] px-2.5 py-1.5 text-detail font-semibold uppercase tracking-[0.1em] text-off-white/75 transition-[border-color,color] duration-[var(--transition-base)] group-hover:border-lime/50 group-hover:text-off-white"
             >
               {technology}
             </li>

@@ -224,12 +224,12 @@ function App() {
               </p>
             ) : (
               <ul className="mt-12 grid border-l border-t border-[var(--color-border)] sm:grid-cols-2 lg:grid-cols-3" aria-label="Technology list">
-                {skills.map((skill, index) => (
+                {skills.map((skill) => (
                   <SkillIndicator
                     key={skill.id}
                     title={skill.title}
                     percentage={skill.percentage}
-                    index={index}
+                    level={skill.level}
                   />
                 ))}
               </ul>

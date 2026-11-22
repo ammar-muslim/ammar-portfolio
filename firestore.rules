@@ -6,13 +6,15 @@ service cloud.firestore {
       allow read: if true;
       allow create, update: if request.auth != null
         && request.auth.uid == "t7pb7tZ2aBOkPCor9iNMwmoitJy1"
-        && request.resource.data.keys().hasOnly(["title", "percentage"])
-        && request.resource.data.keys().hasAll(["title", "percentage"])
+        && request.resource.data.keys().hasOnly(["title", "percentage", "level"])
+        && request.resource.data.keys().hasAll(["title", "percentage", "level"])
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.percentage is int
         && request.resource.data.percentage >= 0
-        && request.resource.data.percentage <= 100;
+        && request.resource.data.percentage <= 100
+        && request.resource.data.level is string
+        && request.resource.data.level in ["Familiar", "Proficient", "Advanced"];
       allow delete: if request.auth != null
         && request.auth.uid == "t7pb7tZ2aBOkPCor9iNMwmoitJy1";
     }

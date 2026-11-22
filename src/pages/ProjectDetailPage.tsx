@@ -78,7 +78,7 @@ function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
                   <h2 id="technologies-title" className="text-label font-bold uppercase tracking-[0.14em] text-lime">Technologies</h2>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {project.technologies.map((technology) => (
-                      <li key={technology} className="border border-[var(--color-border)] px-3 py-2 text-detail uppercase tracking-[0.1em] text-muted">
+                      <li key={technology} className="border border-[var(--color-border)] bg-[#17191a] px-3 py-2 text-detail font-semibold uppercase tracking-[0.1em] text-off-white/80">
                         {technology}
                       </li>
                     ))}
