@@ -10,6 +10,8 @@ export interface Project {
   liveUrl: string
   GitHubUrl: string
   technologies: string[]
+  category?: string
+  rating?: number
   status: 'draft' | 'published'
 }
 
