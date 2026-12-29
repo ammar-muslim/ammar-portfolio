@@ -6,6 +6,7 @@ interface ProjectCardProps {
   name: string
   description: string
   technologies: string[]
+  category?: string
   image: string
   liveUrl: string
   GitHubUrl: string
@@ -18,6 +19,7 @@ function ProjectCard({
   name,
   description,
   technologies,
+  category,
   image,
   liveUrl,
   GitHubUrl,
@@ -82,6 +84,9 @@ function ProjectCard({
             <h3 className="break-words font-display text-2xl font-semibold tracking-[-0.035em] [overflow-wrap:anywhere]">
               <a href={href} className="transition-colors hover:text-lime">{name}</a>
             </h3>
+            {category ? (
+              <p className="mt-3 text-detail font-bold uppercase tracking-[0.12em] text-lime">{category}</p>
+            ) : null}
           </div>
           <span className="text-muted transition-transform duration-[var(--transition-base)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-lime" aria-hidden="true">
             ↗
