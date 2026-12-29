@@ -154,6 +154,7 @@ function App() {
                     name={project.title}
                     description={project.description}
                     technologies={project.technologies}
+                    category={project.category}
                     image={project.image}
                     liveUrl={project.liveUrl}
                     GitHubUrl={project.GitHubUrl}
