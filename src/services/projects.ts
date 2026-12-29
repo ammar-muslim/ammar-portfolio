@@ -57,8 +57,11 @@ export async function getPublishedProjects(): Promise<Project[]> {
   )
 }
 
+// Highest rated first; equal ratings fall back to newest first.
 export function sortProjectsNewestFirst(projects: Project[]): Project[] {
   return [...projects].sort((first, second) => {
+    const ratingDifference = (second.rating ?? 0) - (first.rating ?? 0)
+    if (ratingDifference !== 0) return ratingDifference
     const firstCreatedAt = first.createdAt?.toMillis() ?? 0
     const secondCreatedAt = second.createdAt?.toMillis() ?? 0
     return secondCreatedAt - firstCreatedAt
@@ -102,6 +105,8 @@ function normalizeProject(id: string, data: Record<string, unknown>): Project {
     technologies: Array.isArray(data.technologies)
       ? data.technologies.filter((technology): technology is string => typeof technology === 'string')
       : [],
+    category: typeof data.category === 'string' ? data.category : '',
+    rating: typeof data.rating === 'number' ? data.rating : 0,
     status: data.status === 'published' ? 'published' : 'draft',
   }
 }
@@ -138,4 +143,3 @@ export async function updateProject(
 export async function removeProject(id: string): Promise<void> {
   await deleteDoc(doc(db, 'projects', id))
 }
-
