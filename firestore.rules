@@ -36,6 +36,11 @@ service cloud.firestore {
           "technologies",
           "category",
           "rating",
+          "scoreDesign",
+          "scoreMobile",
+          "scoreSpeed",
+          "scoreContent",
+          "scoreFunctionality",
           "status",
           "createdAt"
         ])
@@ -67,9 +72,9 @@ service cloud.firestore {
           || (request.resource.data.category is string
             && request.resource.data.category.size() <= 40))
         && (!request.resource.data.keys().hasAny(["rating"])
-          || (request.resource.data.rating is int
+          || (request.resource.data.rating is number
             && request.resource.data.rating >= 0
-            && request.resource.data.rating <= 5));
+            && request.resource.data.rating <= 10));
 
       allow delete: if request.auth != null
         && request.auth.uid == "t7pb7tZ2aBOkPCor9iNMwmoitJy1";
