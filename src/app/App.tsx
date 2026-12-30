@@ -1,9 +1,10 @@
 import Header from '../components/Header'
 import ProjectCard from '../components/ProjectCard'
 import { projectCardLayout } from '../components/projectCardLayout'
+import ProjectFilters from '../components/ProjectFilters'
 import SectionHeading from '../components/SectionHeading'
-import { useEffect, useState } from 'react'
-import { getPublishedProjects } from '../services/projects'
+import { useEffect, useMemo, useState } from 'react'
+import { filterAndSortProjects, getPublishedProjects, projectCategories, type ProjectSort } from '../services/projects'
 import { getSkills } from '../services/skills'
 import { getProjectSlug } from '../services/projects'
 import type { Project } from '../types/project'
@@ -17,6 +18,8 @@ function App() {
   const [projects, setProjects] = useState<Project[]>([])
   const [projectsLoading, setProjectsLoading] = useState(true)
   const [projectsError, setProjectsError] = useState('')
+  const [category, setCategory] = useState('All')
+  const [sort, setSort] = useState<ProjectSort>('rating')
   const [skills, setSkills] = useState<Skill[]>([])
   const [skillsLoading, setSkillsLoading] = useState(true)
   const [skillsError, setSkillsError] = useState('')
@@ -60,6 +63,11 @@ function App() {
       active = false
     }
   }, [])
+
+  const visibleProjects = useMemo(
+    () => filterAndSortProjects(projects, category, sort),
+    [projects, category, sort],
+  )
 
   return (
     <div className="overflow-hidden bg-ink text-off-white">
@@ -133,6 +141,16 @@ function App() {
               index="01"
             />
 
+            {!projectsLoading && !projectsError && projects.length > 0 ? (
+              <ProjectFilters
+                categories={projectCategories(projects)}
+                category={category}
+                onCategory={setCategory}
+                sort={sort}
+                onSort={setSort}
+              />
+            ) : null}
+
             {projectsLoading ? (
               <p className="mt-12 border border-[var(--color-border)] p-6 text-body text-muted">
                 Loading projects…
@@ -147,7 +165,7 @@ function App() {
               </p>
             ) : (
               <div className="mt-12 grid items-start gap-x-8 gap-y-12 lg:grid-cols-12">
-                {projects.slice(0, 6).map((project, index) => (
+                {visibleProjects.slice(0, 6).map((project, index) => (
                   <ProjectCard
                     key={project.id}
                     number={String(index + 1).padStart(2, '0')}
