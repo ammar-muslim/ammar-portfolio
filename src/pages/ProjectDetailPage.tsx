@@ -55,6 +55,23 @@ function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
               {project.title ? (
                 <h1 className="max-w-4xl font-display text-display-lg font-bold leading-[0.92]">{project.title}</h1>
               ) : null}
+              {project.category || project.rating ? (
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  {project.category ? (
+                    <p className="text-detail font-bold uppercase tracking-[0.12em] text-lime">{project.category}</p>
+                  ) : null}
+                  {project.rating ? (
+                    <p
+                      className="text-detail font-bold uppercase tracking-[0.12em] text-off-white/70"
+                      aria-label={`Rated ${project.rating} out of 5`}
+                    >
+                      <span className="text-lime" aria-hidden="true">{'★'.repeat(project.rating)}</span>
+                      <span className="text-muted" aria-hidden="true">{'★'.repeat(Math.max(0, 5 - project.rating))}</span>
+                      <span className="ml-2">{project.rating}/5</span>
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
               {project.image ? (
                 <img
                   src={project.image}

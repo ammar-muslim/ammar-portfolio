@@ -28,6 +28,8 @@ const emptyProject: ProjectFormData = {
   liveUrl: '',
   GitHubUrl: '',
   technologies: [],
+  category: '',
+  rating: 0,
   status: 'published',
 }
 
@@ -438,6 +440,8 @@ function ProjectForm({ project, onCancel, onSaved }: ProjectFormProps) {
           liveUrl: project.liveUrl,
           GitHubUrl: project.GitHubUrl,
           technologies: project.technologies,
+          category: project.category ?? '',
+          rating: project.rating ?? 0,
           status: project.status,
         }
       : emptyProject,
@@ -555,6 +559,7 @@ function ProjectForm({ project, onCancel, onSaved }: ProjectFormProps) {
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         {[
           ['title', 'Title', 'text'],
+          ['category', 'Category', 'text'],
           ['liveUrl', 'Live URL', 'url'],
           ['GitHubUrl', 'GitHub URL', 'url'],
         ].map(([field, label, type]) => (
@@ -595,6 +600,26 @@ function ProjectForm({ project, onCancel, onSaved }: ProjectFormProps) {
           >
             <option value="draft">Draft</option>
             <option value="published">Published</option>
+          </select>
+        </label>
+
+        <label className="grid gap-2 text-label font-bold uppercase tracking-[0.10em] text-muted">
+          Rating (out of 5)
+          <select
+            value={String(form.rating ?? 0)}
+            onChange={(event) =>
+              setForm((current) => ({
+                ...current,
+                rating: Number(event.target.value),
+              }))
+            }
+            className="border border-[var(--color-border)] bg-ink px-4 py-3 text-body text-off-white outline-none focus:border-lime"
+          >
+            {[0, 1, 2, 3, 4, 5].map((value) => (
+              <option key={value} value={value}>
+                {value === 0 ? 'Not rated' : `${value} / 5`}
+              </option>
+            ))}
           </select>
         </label>
 

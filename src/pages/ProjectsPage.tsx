@@ -57,6 +57,7 @@ function ProjectsPage() {
                   description={project.description}
                   technologies={project.technologies}
                   category={project.category}
+                  rating={project.rating}
                   image={project.image}
                   liveUrl={project.liveUrl}
                   GitHubUrl={project.GitHubUrl}
