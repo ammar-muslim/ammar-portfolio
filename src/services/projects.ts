@@ -30,6 +30,18 @@ export function validateProject(project: ProjectFormData): string | null {
   if (project.status !== 'draft' && project.status !== 'published') {
     return 'Status must be draft or published.'
   }
+  if (project.category !== undefined && typeof project.category !== 'string') {
+    return 'Category must be text.'
+  }
+  if (
+    project.rating !== undefined &&
+    (typeof project.rating !== 'number' ||
+      !Number.isInteger(project.rating) ||
+      project.rating < 0 ||
+      project.rating > 5)
+  ) {
+    return 'Rating must be a whole number from 0 to 5.'
+  }
   return null
 }
 
