@@ -91,14 +91,19 @@ function ProjectCard({
                 {category ? (
                   <p className="text-detail font-bold uppercase tracking-[0.12em] text-lime">{category}</p>
                 ) : null}
-                {rating ? (
+                {typeof rating === 'number' && rating > 0 ? (
                   <p
-                    className="text-detail font-bold uppercase tracking-[0.12em] text-off-white/70"
-                    aria-label={`Rated ${rating} out of 5`}
+                    className="flex items-center gap-2 text-detail font-bold uppercase tracking-[0.12em] text-off-white/70"
+                    aria-label={`Rated ${rating} out of 10`}
                   >
-                    <span className="text-lime" aria-hidden="true">{'★'.repeat(rating)}</span>
-                    <span className="text-muted" aria-hidden="true">{'★'.repeat(Math.max(0, 5 - rating))}</span>
-                    <span className="ml-2">{rating}/5</span>
+                    <span className="relative block h-1 w-16 bg-off-white/15" aria-hidden="true">
+                      <span
+                        className="absolute inset-y-0 left-0 bg-lime"
+                        style={{ width: `${Math.min(100, Math.max(0, rating * 10))}%` }}
+                      />
+                    </span>
+                    <span className="text-lime">{rating.toFixed(1)}</span>
+                    <span className="text-muted">/10</span>
                   </p>
                 ) : null}
               </div>
