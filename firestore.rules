@@ -34,6 +34,8 @@ service cloud.firestore {
           "liveUrl",
           "GitHubUrl",
           "technologies",
+          "category",
+          "rating",
           "status",
           "createdAt"
         ])
@@ -60,7 +62,14 @@ service cloud.firestore {
         && (request.resource.data.status == "draft"
           || request.resource.data.status == "published")
         && request.resource.data.technologies.size() <= 100
-        && request.resource.data.technologies.all(technology, technology is string);
+        && request.resource.data.technologies.all(technology, technology is string)
+        && (!request.resource.data.keys().hasAny(["category"])
+          || (request.resource.data.category is string
+            && request.resource.data.category.size() <= 40))
+        && (!request.resource.data.keys().hasAny(["rating"])
+          || (request.resource.data.rating is int
+            && request.resource.data.rating >= 0
+            && request.resource.data.rating <= 5));
 
       allow delete: if request.auth != null
         && request.auth.uid == "t7pb7tZ2aBOkPCor9iNMwmoitJy1";
