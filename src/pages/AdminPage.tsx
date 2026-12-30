@@ -30,7 +30,28 @@ const emptyProject: ProjectFormData = {
   technologies: [],
   category: '',
   rating: 0,
+  scoreDesign: 0,
+  scoreMobile: 0,
+  scoreSpeed: 0,
+  scoreContent: 0,
+  scoreFunctionality: 0,
   status: 'published',
+}
+
+const SCORE_WEIGHTS: Array<[keyof ProjectFormData, number]> = [
+  ['scoreDesign', 0.25],
+  ['scoreMobile', 0.15],
+  ['scoreSpeed', 0.1],
+  ['scoreContent', 0.2],
+  ['scoreFunctionality', 0.3],
+]
+
+function weightedRating(form: ProjectFormData): number {
+  const total = SCORE_WEIGHTS.reduce((sum, [field, weight]) => {
+    const value = form[field]
+    return sum + (typeof value === 'number' ? value * weight : 0)
+  }, 0)
+  return Math.round(total * 10) / 10
 }
 
 interface AdminPageProps {
@@ -442,6 +463,11 @@ function ProjectForm({ project, onCancel, onSaved }: ProjectFormProps) {
           technologies: project.technologies,
           category: project.category ?? '',
           rating: project.rating ?? 0,
+          scoreDesign: project.scoreDesign ?? 0,
+          scoreMobile: project.scoreMobile ?? 0,
+          scoreSpeed: project.scoreSpeed ?? 0,
+          scoreContent: project.scoreContent ?? 0,
+          scoreFunctionality: project.scoreFunctionality ?? 0,
           status: project.status,
         }
       : emptyProject,
@@ -510,6 +536,7 @@ function ProjectForm({ project, onCancel, onSaved }: ProjectFormProps) {
 
     const nextProject: ProjectFormData = {
       ...form,
+      rating: weightedRating(form),
       technologies: technologies
         .split(',')
         .map((technology) => technology.trim())
@@ -603,25 +630,32 @@ function ProjectForm({ project, onCancel, onSaved }: ProjectFormProps) {
           </select>
         </label>
 
-        <label className="grid gap-2 text-label font-bold uppercase tracking-[0.10em] text-muted">
-          Rating (out of 5)
-          <select
-            value={String(form.rating ?? 0)}
-            onChange={(event) =>
-              setForm((current) => ({
-                ...current,
-                rating: Number(event.target.value),
-              }))
-            }
-            className="border border-[var(--color-border)] bg-ink px-4 py-3 text-body text-off-white outline-none focus:border-lime"
-          >
-            {[0, 1, 2, 3, 4, 5].map((value) => (
-              <option key={value} value={value}>
-                {value === 0 ? 'Not rated' : `${value} / 5`}
-              </option>
+        <fieldset className="grid gap-4 border border-[var(--color-border)] p-4 lg:col-span-2">
+          <legend className="px-2 text-label font-bold uppercase tracking-[0.10em] text-muted">
+            Scores 0-10 (the rating is their weighted average)
+          </legend>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SCORE_WEIGHTS.map(([field, weight]) => (
+              <label key={String(field)} className="grid gap-2 text-label font-bold uppercase tracking-[0.10em] text-muted">
+                {String(field).replace('score', '')} ({Math.round(weight * 100)}%)
+                <input
+                  type="number"
+                  min={0}
+                  max={10}
+                  step={0.1}
+                  value={String(form[field] ?? 0)}
+                  onChange={(event) =>
+                    setForm((current) => ({ ...current, [field]: Number(event.target.value) }))
+                  }
+                  className="border border-[var(--color-border)] bg-ink px-4 py-3 text-body text-off-white outline-none focus:border-lime"
+                />
+              </label>
             ))}
-          </select>
-        </label>
+          </div>
+          <p className="text-detail font-bold uppercase tracking-[0.12em] text-lime">
+            Rating: {weightedRating(form).toFixed(1)} / 10
+          </p>
+        </fieldset>
 
         <label className="grid gap-2 text-label font-bold uppercase tracking-[0.10em] text-muted lg:col-span-2">
           Description

@@ -63,11 +63,10 @@ function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
                   {project.rating ? (
                     <p
                       className="text-detail font-bold uppercase tracking-[0.12em] text-off-white/70"
-                      aria-label={`Rated ${project.rating} out of 5`}
+                      aria-label={`Rated ${project.rating} out of 10`}
                     >
-                      <span className="text-lime" aria-hidden="true">{'★'.repeat(project.rating)}</span>
-                      <span className="text-muted" aria-hidden="true">{'★'.repeat(Math.max(0, 5 - project.rating))}</span>
-                      <span className="ml-2">{project.rating}/5</span>
+                      <span className="text-lime">{project.rating.toFixed(1)}</span>
+                      <span className="text-muted">/10</span>
                     </p>
                   ) : null}
                 </div>
@@ -83,6 +82,25 @@ function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
                 <p className="mt-10 max-w-3xl font-display text-heading font-medium leading-tight text-off-white/85">
                   {project.description}
                 </p>
+              ) : null}
+              {project.scoreDesign || project.scoreMobile || project.scoreSpeed || project.scoreContent || project.scoreFunctionality ? (
+                <section className="mt-12 max-w-3xl border-t border-[var(--color-border)] pt-8" aria-labelledby="scores-title">
+                  <h2 id="scores-title" className="text-label font-bold uppercase tracking-[0.14em] text-lime">Score breakdown</h2>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                    {[
+                      ['Design', project.scoreDesign],
+                      ['Mobile', project.scoreMobile],
+                      ['Speed', project.scoreSpeed],
+                      ['Content', project.scoreContent],
+                      ['Working functionality', project.scoreFunctionality],
+                    ].map(([label, value]) => (
+                      <li key={String(label)} className="flex items-center justify-between gap-4 border border-[var(--color-border)] px-4 py-3">
+                        <span className="text-detail font-bold uppercase tracking-[0.1em] text-off-white/70">{label}</span>
+                        <span className="text-detail font-bold text-lime">{typeof value === 'number' && value > 0 ? `${value.toFixed(1)}/10` : '—'}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ) : null}
               {project.caseStudy ? (
                 <section className="mt-14 max-w-3xl border-t border-[var(--color-border)] pt-8" aria-labelledby="case-study-title">

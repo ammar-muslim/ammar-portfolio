@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Header from '../components/Header'
 import ProjectCard from '../components/ProjectCard'
+import ProjectFilters from '../components/ProjectFilters'
 import { projectCardLayout } from '../components/projectCardLayout'
-import { getProjectSlug, getPublishedProjects } from '../services/projects'
+import { filterAndSortProjects, getProjectSlug, getPublishedProjects, projectCategories, type ProjectSort } from '../services/projects'
 import type { Project } from '../types/project'
 
 function ProjectsPage() {
   const [projects, setProjects] = useState<Project[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [category, setCategory] = useState('All')
+  const [sort, setSort] = useState<ProjectSort>('rating')
 
   useEffect(() => {
     let active = true
@@ -29,6 +32,11 @@ function ProjectsPage() {
     }
   }, [])
 
+  const visibleProjects = useMemo(
+    () => filterAndSortProjects(projects, category, sort),
+    [projects, category, sort],
+  )
+
   return (
     <div className="min-h-screen bg-ink text-off-white">
       <Header />
@@ -41,6 +49,15 @@ function ProjectsPage() {
             </div>
             <span className="border border-[var(--color-border)] px-3 py-2 font-display text-sm text-muted">/01</span>
           </div>
+          {!loading && !error && projects.length > 0 ? (
+            <ProjectFilters
+              categories={projectCategories(projects)}
+              category={category}
+              onCategory={setCategory}
+              sort={sort}
+              onSort={setSort}
+            />
+          ) : null}
           {loading ? (
             <p className="mt-12 border border-[var(--color-border)] p-6 text-body text-muted">Loading projects…</p>
           ) : error ? (
@@ -49,7 +66,7 @@ function ProjectsPage() {
             <p className="mt-12 border border-[var(--color-border)] p-6 text-body text-muted">No projects have been published yet.</p>
           ) : (
             <div className="mt-12 grid items-start gap-x-8 gap-y-12 lg:grid-cols-12">
-              {projects.map((project, index) => (
+              {visibleProjects.map((project, index) => (
                 <ProjectCard
                   key={project.id}
                   number={String(index + 1).padStart(2, '0')}
