@@ -38,9 +38,21 @@ export function validateProject(project: ProjectFormData): string | null {
     (typeof project.rating !== 'number' ||
       !Number.isInteger(project.rating) ||
       project.rating < 0 ||
-      project.rating > 5)
+      project.rating > 10)
   ) {
-    return 'Rating must be a whole number from 0 to 5.'
+    return 'Rating must be a number from 0 to 10.'
+  }
+  const subScores: Array<[string, number | undefined]> = [
+    ['Design', project.scoreDesign],
+    ['Mobile', project.scoreMobile],
+    ['Speed', project.scoreSpeed],
+    ['Content', project.scoreContent],
+    ['Functionality', project.scoreFunctionality],
+  ]
+  for (const [label, value] of subScores) {
+    if (value !== undefined && (typeof value !== 'number' || value < 0 || value > 10)) {
+      return `${label} score must be a number from 0 to 10.`
+    }
   }
   return null
 }
@@ -77,6 +89,34 @@ export function sortProjectsNewestFirst(projects: Project[]): Project[] {
     const firstCreatedAt = first.createdAt?.toMillis() ?? 0
     const secondCreatedAt = second.createdAt?.toMillis() ?? 0
     return secondCreatedAt - firstCreatedAt
+  })
+}
+
+export type ProjectSort = 'rating' | 'newest'
+
+export function projectCategories(projects: Project[]): string[] {
+  const seen = new Set<string>()
+  projects.forEach((project) => {
+    if (project.category) seen.add(project.category)
+  })
+  return ['All', ...Array.from(seen).sort()]
+}
+
+export function filterAndSortProjects(
+  projects: Project[],
+  category: string,
+  sort: ProjectSort,
+): Project[] {
+  const filtered =
+    category === 'All'
+      ? projects
+      : projects.filter((project) => project.category === category)
+
+  return [...filtered].sort((first, second) => {
+    if (sort === 'newest') {
+      return (second.createdAt?.toMillis() ?? 0) - (first.createdAt?.toMillis() ?? 0)
+    }
+    return (second.rating ?? 0) - (first.rating ?? 0)
   })
 }
 
@@ -119,6 +159,12 @@ function normalizeProject(id: string, data: Record<string, unknown>): Project {
       : [],
     category: typeof data.category === 'string' ? data.category : '',
     rating: typeof data.rating === 'number' ? data.rating : 0,
+    scoreDesign: typeof data.scoreDesign === 'number' ? data.scoreDesign : 0,
+    scoreMobile: typeof data.scoreMobile === 'number' ? data.scoreMobile : 0,
+    scoreSpeed: typeof data.scoreSpeed === 'number' ? data.scoreSpeed : 0,
+    scoreContent: typeof data.scoreContent === 'number' ? data.scoreContent : 0,
+    scoreFunctionality:
+      typeof data.scoreFunctionality === 'number' ? data.scoreFunctionality : 0,
     status: data.status === 'published' ? 'published' : 'draft',
   }
 }
