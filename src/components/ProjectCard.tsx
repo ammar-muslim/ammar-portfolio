@@ -7,6 +7,7 @@ interface ProjectCardProps {
   description: string
   technologies: string[]
   category?: string
+  rating?: number
   image: string
   liveUrl: string
   GitHubUrl: string
@@ -20,6 +21,7 @@ function ProjectCard({
   description,
   technologies,
   category,
+  rating,
   image,
   liveUrl,
   GitHubUrl,
@@ -84,8 +86,22 @@ function ProjectCard({
             <h3 className="break-words font-display text-2xl font-semibold tracking-[-0.035em] [overflow-wrap:anywhere]">
               <a href={href} className="transition-colors hover:text-lime">{name}</a>
             </h3>
-            {category ? (
-              <p className="mt-3 text-detail font-bold uppercase tracking-[0.12em] text-lime">{category}</p>
+            {category || rating ? (
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                {category ? (
+                  <p className="text-detail font-bold uppercase tracking-[0.12em] text-lime">{category}</p>
+                ) : null}
+                {rating ? (
+                  <p
+                    className="text-detail font-bold uppercase tracking-[0.12em] text-off-white/70"
+                    aria-label={`Rated ${rating} out of 5`}
+                  >
+                    <span className="text-lime" aria-hidden="true">{'★'.repeat(rating)}</span>
+                    <span className="text-muted" aria-hidden="true">{'★'.repeat(Math.max(0, 5 - rating))}</span>
+                    <span className="ml-2">{rating}/5</span>
+                  </p>
+                ) : null}
+              </div>
             ) : null}
           </div>
           <span className="text-muted transition-transform duration-[var(--transition-base)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-lime" aria-hidden="true">
