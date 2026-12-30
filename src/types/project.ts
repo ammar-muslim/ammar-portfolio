@@ -12,6 +12,11 @@ export interface Project {
   technologies: string[]
   category?: string
   rating?: number
+  scoreDesign?: number
+  scoreMobile?: number
+  scoreSpeed?: number
+  scoreContent?: number
+  scoreFunctionality?: number
   status: 'draft' | 'published'
 }
 
